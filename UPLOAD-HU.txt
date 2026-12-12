@@ -1,0 +1,10 @@
+FONTOS A FELTOLTESHEZ
+
+A .github mappa rejtett nevű mappa, ezért egyes Android fájlkezelők nem jelenítik meg.
+A ZIP archívumban benne van: .github/workflows/build-apk.yml
+
+A projektet a ZIP kibontása után a GitHub repó gyökerébe kell feltölteni, a mappák szerkezetét megtartva.
+A ZIP-et ne töltsd fel önmagában, mert a GitHub nem bontja ki automatikusan.
+
+APK build: GitHub Actions -> Build Android APK -> Run workflow.
+A build eredménye az Artifacts részből tölthető le.
