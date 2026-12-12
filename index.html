@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff4f8"><title>My Life Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top"><div><div class="eyebrow">A TE KIS VILÁGOD</div><h1>My Life Planner <span>✿</span></h1><p id="todayLine"></p></div><div class="flower">🌷</div></header>
+  <nav class="tabs" aria-label="Főmenü">
+    <button class="tab active" data-page="home">⌂<small>Főoldal</small></button>
+    <button class="tab" data-page="cycle">♡<small>Ciklus</small></button>
+    <button class="tab" data-page="health">＋<small>Egészség</small></button>
+    <button class="tab" data-page="calendar">▦<small>Naptár</small></button>
+    <button class="tab" data-page="settings">⚙<small>Beállítások</small></button>
+  </nav>
+  <main>
+    <section class="page active" id="home">
+      <div class="hello"><div><div class="eyebrow">SZIA! ♡</div><h2>Haladj a saját tempódban.</h2><p>Minden apró lépés számít.</p></div><div class="roundflower">🌸</div></div>
+      <div class="sectionhead"><h3>Mai áttekintés</h3><span id="dateShort"></span></div>
+      <div class="grid two">
+        <article class="card pink"><div class="cardicon">💧</div><div class="muted">Mai vízfogyasztás</div><div class="big"><span id="waterCount">0</span><small> / 8 pohár</small></div><div class="progress"><i id="waterProgress"></i></div><button class="softbtn" id="addWater">+ Pohár víz</button></article>
+        <article class="card lilac"><div class="cardicon">♡</div><div class="muted">Mai hangulatod</div><div class="moods" id="moodQuick"><button data-mood="😊">😊</button><button data-mood="🙂">🙂</button><button data-mood="😐">😐</button><button data-mood="😔">😔</button><button data-mood="😣">😣</button></div><div class="tiny" id="moodSaved">Válassz egy hangulatot.</div></article>
+      </div>
+      <div class="sectionhead"><h3>Mai emlékeztetők</h3><button class="textbtn" data-goto="calendar">Összes →</button></div>
+      <div class="card listcard" id="todayEvents"><p class="empty">Még nincs mára feljegyzett eseményed.</p></div>
+      <div class="sectionhead"><h3>Gyors hozzáadás</h3></div>
+      <div class="quickgrid"><button data-goto="health">＋ Vérnyomás</button><button data-goto="health">＋ Testsúly</button><button data-goto="health">＋ Gyógyszer</button><button data-goto="calendar">＋ Esemény</button></div>
+    </section>
+    <section class="page" id="cycle">
+      <div class="pageintro"><div class="eyebrow">NŐI EGÉSZSÉG</div><h2>Menstruációs napló ♡</h2><p>Kövesd a ciklusodat, és jegyezd fel a tapasztalataidat.</p></div>
+      <div class="card cyclehero"><div class="eyebrow">UTOLSÓ MENSTRUÁCIÓ KEZDETE</div><h2 id="lastPeriodLabel">Nincs megadva</h2><p id="cycleEstimate">Add meg az utolsó menstruációd első napját.</p></div>
+      <form class="card form" id="cycleForm"><label>Utolsó menstruáció első napja<input type="date" id="periodStart" required></label><label>Átlagos ciklushossz (nap)<input type="number" id="cycleLength" min="15" max="60" value="28"></label><label>Menstruáció hossza (nap)<input type="number" id="periodLength" min="1" max="12" value="5"></label><button class="primary">Mentés</button></form>
+      <div class="card note">A ciklus-előrejelzés tájékoztató becslés, nem fogamzásgátló módszer és nem orvosi diagnózis.</div>
+      <div class="sectionhead"><h3>Feljegyzés</h3></div>
+      <form class="card form" id="cycleNoteForm"><label>Dátum<input type="date" id="cycleNoteDate" required></label><label>Tünetek / megjegyzés<textarea id="cycleNoteText" placeholder="Például görcs, fejfájás, közérzet..."></textarea></label><button class="softbtn">Feljegyzés mentése</button></form>
+      <div class="card listcard" id="cycleNotes"><p class="empty">Még nincs feljegyzés.</p></div>
+    </section>
+    <section class="page" id="health">
+      <div class="pageintro"><div class="eyebrow">ÖNGONDOSKODÁS</div><h2>Egészségnapló ✿</h2><p>Az adataid ezen az eszközön maradnak.</p></div>
+      <div class="sectionhead"><h3>Vérnyomás rögzítése</h3></div>
+      <form class="card form" id="bpForm"><div class="row"><label>Szisztolés<input type="number" id="sys" placeholder="120" required></label><label> diasztolés<input type="number" id="dia" placeholder="80" required></label><label>Pulzus<input type="number" id="pulse" placeholder="70"></label></div><label>Dátum és idő<input type="datetime-local" id="bpDate" required></label><button class="primary">Vérnyomás mentése</button></form>
+      <div class="sectionhead"><h3>Testsúly rögzítése</h3></div>
+      <form class="card form" id="weightForm"><label>Testsúly (kg)<input type="number" id="weight" min="20" max="400" step="0.1" placeholder="pl. 85.5" required></label><label>Dátum<input type="date" id="weightDate" required></label><button class="primary">Testsúly mentése</button></form>
+      <div class="sectionhead"><h3>Gyógyszer-emlékeztetők</h3></div>
+      <form class="card form" id="medForm"><label>Gyógyszer neve<input id="medName" placeholder="Gyógyszer neve" required></label><div class="row"><label>Időpont<input type="time" id="medTime" required></label><label>Ismétlés<select id="medRepeat"><option value="daily">Naponta</option><option value="once">Egyszeri</option></select></label></div><button class="primary">Emlékeztető hozzáadása</button></form>
+      <div class="card listcard" id="medList"><p class="empty">Még nincs gyógyszer-emlékeztető.</p></div>
+      <div class="sectionhead"><h3>Korábbi mérések</h3></div><div class="card listcard" id="healthHistory"><p class="empty">Még nincs rögzített mérés.</p></div>
+    </section>
+    <section class="page" id="calendar">
+      <div class="pageintro"><div class="eyebrow">TERVEZÉS</div><h2>Naptár & fontos napok</h2><p>Jegyezd fel az időpontokat, és kérj előzetes értesítést.</p></div>
+      <form class="card form" id="eventForm"><label>Esemény neve<input id="eventName" placeholder="Orvosi időpont, találkozó..." required></label><label>Dátum és idő<input type="datetime-local" id="eventDate" required></label><label>Értesítés<input type="number" id="eventReminder" min="0" max="10080" value="60"><small class="hint">Hány perccel előtte jelezzen? (0 = az időpontban)</small></label><label>Megjegyzés<textarea id="eventNote" placeholder="Opcionális részletek"></textarea></label><button class="primary">Esemény mentése</button></form>
+      <div class="sectionhead"><h3>Közelgő események</h3></div><div class="card listcard" id="eventList"><p class="empty">Még nincs eseményed.</p></div>
+    </section>
+    <section class="page" id="settings">
+      <div class="pageintro"><div class="eyebrow">SZEMÉLYRE SZABÁS</div><h2>Beállítások ⚙</h2><p>Állítsd be a napi céljaidat és az értesítéseket.</p></div>
+      <div class="card form"><label>Napi vízcél (pohár)<input type="number" id="waterGoal" min="1" max="30" value="8"></label><button class="primary" id="saveGoal">Cél mentése</button><button class="softbtn" id="enableNotifications">Értesítések engedélyezése</button><p class="hint" id="notifyStatus">Az értesítések működéséhez engedély szükséges.</p></div>
+      <div class="card note"><b>Adatvédelem</b><p>A naplóbejegyzések helyben, az alkalmazás tárhelyén tárolódnak. Az alkalmazás törlése vagy az adatok törlése elveszítheti a mentett adatokat. Készíts rendszeresen biztonsági mentést.</p></div>
+      <button class="dangerbtn" id="exportData">Adatok exportálása (JSON)</button>
+    </section>
+  </main>
+  <footer>Finoman, napról napra. <span>♡</span></footer>
+  <script type="module" src="app.js"></script>
+</body></html>
